@@ -1,0 +1,2 @@
+$ python3 check_support_rounding_exact.py 4 --jobs=12
+n=4 (closed box): support charts 1289398, full rank 455565, integer targets 99933, uncovered 0, targets on a box boundary 0, time 510.7 s

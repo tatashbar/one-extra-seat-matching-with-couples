@@ -1,0 +1,282 @@
+\documentclass[11pt]{article}
+% extra_seat.tex -- "One Extra Seat Is Not Enough: Capacity Expansion in Matching Markets with Couples".
+% pdflatex only, three passes.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={One Extra Seat Is Not Enough: Capacity Expansion in Matching Markets with Couples},pdfauthor={Tohid Atashbar}]{hyperref}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+
+\title{One Extra Seat Is Not Enough:\\ Capacity Expansion in Matching Markets with Couples}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 11 December 2026}
+
+\makeatletter
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Does allowing each hospital to add one position guarantee stability in a market with couples? No: a market with two hospitals and three couples defeats every permitted capacity vector. The failure also occurs when every couple has only two options, they use different hospitals in each option, and the two options use disjoint hospital sets. In that four-hospital example, the obstruction extends to arbitrary positive initial capacities. In the other direction, we give a finite proof that changing each capacity by at most one, with cuts allowed, suffices in every market with at most four hospitals. Thus two positions per hospital are necessary and sufficient as a uniform expansion-only bound over markets with at most four hospitals.
+\end{abstract}
+
+\noindent\textbf{Keywords:} matching with couples; stability; capacity expansion; near-feasible stable matching; Scarf's lemma.
+
+\noindent\textbf{JEL codes:} C78, D47.
+
+\section{Introduction}
+In a residency match, a couple may only accept two offers together. Posting one more position may help a couple take an otherwise unavailable pair of jobs. It can also create a new blocking coalition elsewhere. A planner choosing where to add capacity must therefore ask whether a small expansion can guarantee stability, not only whether it can accommodate a given assignment.
+
+We study a planner who may change quotas but cannot change how hospitals rank doctors, how couples rank pairs, or which placements are acceptable. The first question is whether one additional position at each hospital is always enough. The planner is free to choose where to use that allowance, with no cap on the number of hospitals that expand. We show that the answer is no. One example uses two hospitals and three couples, each with two options. The proof covers all four possible capacity vectors without relying on a search.
+
+Our second example isolates the obstruction. Each couple lists two options, each option sends the spouses to different hospitals, and switching changes both hospitals. Thus the result does not depend on rules for two spouses entering the same hospital, a spouse staying, or spouses swapping places. Four couples are enough and, in the absence of singles, necessary on this domain. Adding high-priority local applicants extends the example to any positive quota vector on four hospitals.
+
+We also give a sharp positive result for markets with at most four hospitals. If each quota may move up or down by one, some BIS-stable assignment exists for arbitrary strict preferences. Shifting the baseline shows that an expansion of at most two seats per hospital always suffices. The proof reduces rounding a dominating fractional assignment to a finite list of small systems. A direct argument handles two hospitals; exact enumeration handles three and four. The number of tests is independent of the number of applicants.
+
+For a market $I$ with baseline $q$, define
+\[
+ E(I,q)=\min\bigl\{\|q'-q\|_\infty:\ q'\ge q,\ 
+              \text{there is a BIS-stable matching at }q'\bigr\}.
+\]
+The supremum of $E(I,q)$ over markets with at most four hospitals is two. With no restriction on the number of hospitals, we establish a lower bound of two; the two-sided theorem of Nguyen and Vohra \cite{nv}, which also yields BIS stability \cite[Section 4]{wxb}, gives an upper bound of four by shifting the baseline. Neither bound restricts the total number of positions added.
+
+\section{Related literature}
+\paragraph{Existence and market design.}
+Deferred acceptance guarantees stability in the classical hospital--resident model \cite{gs}. Joint placement preferences remove that guarantee in general. Roth \cite{roth} and Roth and Peranson \cite{rp} discuss the role of such complementarities in the US physician match. Klaus and Klijn \cite{kk} obtain stability on a weakly responsive preference domain and show how departures from it can create instability. Kojima, Pathak, and Roth \cite{kpr} and Ashlagi, Braverman, and Hassidim \cite{abh} show why some large markets with couples nevertheless admit a stable assignment with high probability. Those results impose structure on preferences or their distribution. Our question is a guarantee for every finite profile after capacities may be adjusted. A local obstruction neither contradicts the large-market results nor estimates how often extra positions will be needed.
+
+\paragraph{Near feasibility and capacity policy.}
+Nguyen and Vohra \cite{nv} use Scarf's lemma and iterative rounding to obtain stable assignments when each hospital may gain or lose at most two positions and total capacity increases by at most four. Wu, Xu, and Bir\'o \cite{wxb} lower the aggregate bound to one in the joint-or-unmatched model, show that fixed total capacity can fail even when each quota can change by two, and state two questions as open (their Section~8 and Table~1): whether a change of at most one position per hospital in either direction suffices, a question that goes back to Nguyen and Vohra, and whether one added position per hospital suffices without cuts. Their unit expansion theorem assumes both sub-responsiveness (the joint ranking respects each spouse's ranking when only that spouse's placement changes) and sub-completeness (each pair of individually acceptable positions is jointly acceptable). The signed unit result of Cs\'aji et al.\ \cite{cs}, which is stated for the MM notion of stability, also uses these restrictions. Our disjoint lists satisfy sub-responsiveness, because neither comparison holds one spouse's assignment fixed, but are not sub-complete. Thus sub-responsiveness alone does not extend the no-cuts guarantee to arbitrary acceptable lists. In their 96,000-instance capacity experiment, Wu, Xu, and Bir\'o find unit expansions that repair all 12,830 cases of nonexistence at the original quotas; the examples here show that this observation is not a uniform guarantee. Theorems~1 and~2 answer the second open question in the negative, and Theorem~\ref{thm:four} answers the first in the affirmative for markets with at most four hospitals; for more hospitals the first question stays open.
+
+\paragraph{Stability conventions, computation, and the provision of seats.}
+We use the BIS notion introduced by Bir\'o, Irving, and Schlotter \cite{bis}. Delorme et al.\ \cite{delorme} compare formulations whose treatment of colocated couples can differ. Our disjoint-list example avoids those cases. Cs\'aji's \cite{hard} hardness result concerns finding a near-feasible stable assignment, including on a subclass that already has stable assignments at fixed quotas. Our negative result concerns existence. The upper bound does not assert a polynomial-time algorithm for obtaining the initial dominating fractional assignment. Seat allocation without couples has been studied as a way to improve assignments under fixed priority rules \cite{afacan}. Here the objective is logically prior: a stable assignment may not exist at the original quotas.
+
+\section{Model and capacity policies}
+
+Capacities are nonnegative integers. We use strict preferences, responsive hospital priorities, and the BIS stability definition of Wu, Xu and Bir\'o~\cite[Definition 3.1]{wxb}. Each single doctor is assigned one listed hospital or is unmatched. Couples are assigned a listed ordered pair or both are unmatched. A single doctor can block at a preferred hospital that has a vacancy or an inferior incumbent. A couple considering a preferred pair of distinct hospitals can block if each proposed doctor is already at the receiving hospital, can fill a vacancy there, or outranks an incumbent there. For an offer to the same hospital, the couple can block if it has two vacancies; if it has one vacancy and either a spouse stays or both spouses outrank an incumbent; or if it is full and both spouses outrank an incumbent and one of the following holds: a spouse stays, that inferior incumbent is part of an incumbent couple based entirely there, or there are at least two such inferior incumbents. All blocks are evaluated against the current assignment. A stable assignment has no such block.
+
+Let $H$ be the set of hospitals and let $M(h)$ be the doctors assigned to $h$ by a matching $M$. The expansion-only unit rule permits $q_h'\in\{q_h,q_h+1\}$. The signed unit rule permits $\max\{0,q_h-1\}\le q_h'\le q_h+1$. Except where stated otherwise, there is no constraint on $\sum_h q'_h$. A capacity vector is fixed before its matching is evaluated. We take preferences as given and do not require truthful preference revelation under a mechanism. An added position raises capacity; it need not be filled.
+
+For a fixed assignment, enlarging a feasible quota can only make more blocks possible. This is immediate for a single doctor or a split couple. For a colocated couple, each full-hospital blocking test implies the one-vacancy test, and two vacancies always admit the pair. Thus, if $M$ is feasible somewhere in a quota box with lower endpoint $\ell$, it is enough to check $q_h'=\max\{\ell_h,|M(h)|\}$ when this lies in the box. The programs that accompany the paper instead test every quota vector directly.
+
+\section{Two hospitals and three couples}
+\begin{theorem}
+Expansion of at most one position per hospital does not guarantee BIS stability, even at two hospitals, with no singles and only two options per couple.
+\end{theorem}
+\begin{proof}
+The hospitals $X,Y$ have baseline capacities $(2,2)$. Write an ordered pair as $XY$ when its first doctor goes to $X$ and its second to $Y$. The complete lists, from best to worst, are
+\[
+\begin{array}{ccl@{\qquad}cl}
+A=(a,b)&:&XY,\;YX&X:&e>b>d>c>f>a\\
+B=(c,d)&:&XX,\;YY&Y:&d>b>c>a>f>e\\
+C=(e,f)&:&XX,\;XY&&
+\end{array}
+\]
+Fix actual capacities in $\{2,3\}^2$. Doctor $b$ cannot be rejected at either hospital: each hospital ranks just one doctor above $b$.
+
+\paragraph{$A$ unmatched.}
+Preventing $A$'s two split options requires $X$ full and $Y$ full of doctors above $a$. Only $B$ at $YY$ supplies the required two doctors at $Y$. Fullness at $X$ then requires $C$ at $XX$. But $B$ blocks at $XX$: both members outrank $f$, whose partner is also at $X$.
+
+\paragraph{$A$ at $XY$.}
+If $B$ is not at $XX$, its first option blocks except possibly when $C$ is at $XY$ and $X$ has capacity two. To see this, $X$ otherwise holds just $a$, holds $a,e$ with a vacancy, or holds $a,e,f$, and $c,d$ both outrank $a,f$. In the exceptional case $C$ instead blocks by keeping $e$ at $X$ and placing $f$ in the position held by $a$. Thus $B$ must be at $XX$. This fills $X$ at capacity three, so $C$ is unmatched and blocks at $XY$: $e$ tops $X$ and $Y$ has only $b$.
+
+\paragraph{$A$ at $YX$.}
+Its preferred $XY$ forces $X$ full. With $b$ there, fullness can only come from $B$ at $XX$, $C$ at $XX$, or $C$ at $XY$. In the first case $C$ is unmatched and blocks at $XY$ because $e$ tops $X$ and $Y$ has only $a$. In the second case $B$ blocks at $XX$ through the inferior linked incumbent $f$. In the third, $Y$ already holds $a,f$, so $B$ cannot fit at $YY$. It is unmatched and blocks at $YY$ since both members outrank both incumbents. These cases exhaust the possible assignments.
+\end{proof}
+Two extra positions are sufficient for this instance: at capacities $(2,4)$ assign $A$ to $YX$, $B$ to $YY$ and $C$ to $XY$. Hospital $X$ holds $b,e$ and rejects the relevant proposed doctors from every preferred option. If cuts are allowed, $(3,1)$ also admits a stable assignment, with $A$ at $XY$, $B$ at $XX$ and $C$ unmatched.
+
+\section{The failure with disjoint options}\label{sec:disjoint}
+\begin{theorem}
+The failure persists if every option uses two distinct hospitals and each couple's two options have disjoint hospital sets: there is such a market with four hospitals, four couples, no singles and baseline $(1,1,1,1)$ that has no BIS-stable matching at any capacity vector in $\{1,2\}^4$. Moreover, for every positive baseline $q$ on four hospitals, the market obtained by adding $q_h-1$ single doctors at each hospital $h$, who apply only to $h$ and whom $h$ ranks above every doctor of the four couples, has no BIS-stable matching at any capacity vector $q'$ with $q_h\le q'_h\le q_h+1$ for all $h$.
+\end{theorem}
+\begin{proof}
+Start at capacity one at each hospital. The full profile is
+\[
+\begin{array}{ccl@{\qquad}cl}
+A=(a,a')&:&(3,2),\;(1,0)&0:&c>b>a'>d'\\
+B=(b,b')&:&(3,1),\;(0,2)&1:&a>c'>b'>d\\
+C=(c,c')&:&(0,3),\;(2,1)&2:&c>b'>d>a'\\
+D=(d,d')&:&(2,0),\;(1,3)&3:&b>a>d'>c'
+\end{array}
+\]
+Write $A_1,A_2$ for the two options of $A$, and similarly for the others. Fix capacities in $\{1,2\}^4$. Since all deviations are to distinct hospitals, rejection requires a full hospital where each incumbent outranks the proposed doctor. In particular no hospital ever rejects its top doctor.
+
+\paragraph{$B_1$ is assigned.}
+$C$ cannot be unmatched, since $C_2$ would block. If $C_1$ is assigned, $A_1$ cannot fit at hospital 3. Hospital 3 would accept $a$ by displacing $c'$, so preventing $A_1$ requires hospital 2 to reject $a'$. Only $D_1$ can furnish an incumbent there. But then hospital 0 holds $c,d'$, so $A_2$ cannot fit and blocks the unmatched $A$: $a$ tops hospital 1, and $a'$ outranks $d'$. If $C_2$ is assigned, hospital 1 holds $b',c'$, excluding $A_2$. If $A_1$ is assigned, hospital 2 holds $a',c$, excluding $D_1$, which then blocks at empty hospital 0 and at hospital 2 where $d$ outranks $a'$. If $A$ is unmatched, $A_2$ blocks because $a$ tops 1 and the only possible incumbent at 0 is $d'$, below $a'$.
+
+\paragraph{$B_2$ is assigned.}
+Preventing $B_1$ requires hospital 1 to hold $a$ from $A_2$, $c'$ from $C_2$, or both, with no $D_2$. If $C_1$ is assigned, hospital 0 already holds $b,c$, excluding $A_2$; thus $B_1$ blocks. If $C$ is unmatched, preventing $C_2$ requires $A_2$ at hospital 1, leaving hospital 3 empty, so $C_1$ blocks. If $C_2$ is assigned, hospital 2 holds $b',c$, excluding $A_1$ and $D_1$. Again hospital 3 is empty and $C_1$ blocks.
+
+\paragraph{$B$ is unmatched.}
+Preventing $B_1$ again requires $A_2$ or $C_2$ at hospital 1, with no $D_2$. To prevent $B_2$, hospital 0 must be full with only $C_1$'s $c$, or hospital 2 must be full with only $C_2$'s $c$. The first possibility requires $A_2$ to prevent $B_1$, but then $a'$ is also at hospital 0 and $b$ outranks $a'$. The second excludes $A_1$ and $D_1$, leaving hospital 3 empty and allowing $C_1$ to block. This exhausts $B$'s possibilities.
+
+For arbitrary positive baselines $q_h$, add $q_h-1$ singles at each hospital $h$ who apply only there and outrank every original doctor at that hospital. Every stable assignment fills all these singles: if one is unmatched, there is either a vacancy or a lower-priority original doctor, because capacity is at least $q_h$. Removing the singles leaves exactly the initial problem with residual capacities in $\{1,2\}^4$. The distinct-hospital blocking tests for the old doctors are unchanged. This proves the extension.
+\end{proof}
+
+\paragraph{A policy comparison.}
+At the unit baseline, allowing one hospital to close gives an alternative repair. At $(0,1,1,2)$, assign only $C_2$. Hospital 0 is closed, while $c'$ at hospital 1 and $c$ at hospital 2 reject all remaining preferred options not involving hospital 0. This is a signed unit repair with the same total capacity as the original market. Every signed unit repair of this example must close at least one hospital, because otherwise each quota is one or two. By contrast, with expansion only, capacities $(1,1,1,3)$ and the assignment $A_1,B_1,C_1$ are stable: the unmatched $D$ is rejected at hospital 0 for $D_1$ and at hospital 1 for $D_2$. Thus the exact expansion cost in the example is two.
+
+\begin{proposition}[Minimality on the disjoint domain]
+Consider a market with no singles and at most three couples. Suppose every couple has two acceptable options, each option sends the two spouses to two different hospitals, and the two options of a couple use disjoint sets of hospitals. Then unit expansion suffices from any positive baseline.
+\end{proposition}
+\begin{proof}
+If all first choices fit under $q+\mathbf{1}$, assign them. A top option uses a hospital at most once, so a hospital receives at most three doctors from the top options. Hence, if the first choices do not fit under $q+\mathbf{1}$, there are three couples and a hospital $h$ with $q_h=1$ that lies in every top option. Let $X$ be the couple whose doctor at $h$ has the lowest priority there, and assign the top options of the other two couples. Use quota $\max\{q_j,|M(j)|\}$ at each hospital $j$. This rejects $X$'s top option at $h$. Its second option avoids $h$. If it fits under $q+\mathbf{1}$, assign it and leave the others at their top options.
+
+If it does not fit, its proposed hospital $g$ is used by both of the other couples and has baseline quota one. Both of their top options thus use $\{h,g\}$. If $g$ ranks both incumbents above $X$'s proposed doctor, the initial assignment is stable. Otherwise displace the worse incumbent couple $Y$ at $g$, assign $X$ its second option, and keep the remaining couple $Z$ at its top. Give $Y$ its second option, which avoids both $h$ and $g$ and therefore fits: off $\{h,g\}$ at most one position is occupied before it is added. With quotas again equal to the larger of baseline and actual load, $Z$ rejects $X$'s first option at $h$; both incumbents at $g$ reject $Y$'s first option; and $Z$ has its first choice.
+\end{proof}
+The proof does not cover markets in which an option places both members of a couple at one hospital; for such markets Proposition~1 is neither proved nor refuted here.
+
+\paragraph{Other blocking conventions.}
+The two examples play different roles. In the first, a couple may block by displacing the worse member of a colocated incumbent pair. The weaker same-hospital rules used in MM and KPR can treat this case differently. For example, with two seats at each hospital the assignment $B$ at $YY$, $C$ at $XX$, and $A$ unmatched is stable under those rules. For the disjoint example, all deviations are between two different hospitals. The same proof therefore rules out stable assignments under BIS, MM, KPR, and the stronger NV rule discussed in \cite[Appendix A]{wxb}. No same-hospital blocking rule enters this second proof.
+
+\section{Stable rounding and the four-hospital bound}
+We separate stability from rounding. The stability argument uses the established fractional construction of Nguyen and Vohra \cite{nv}, with the hospital orders in Wu, Xu, and Bir\'o \cite[Appendix B.1]{wxb}. The new rounding argument concerns a finite collection of load vectors and does not use preference rankings.
+
+\begin{lemma}[Round a dominating support]\label{lem:support}
+Let $n$ be the number of hospitals, $S_n=\{0,e_1,\dots,e_n\}$ and
+$C_n=\{0\}\cup\{e_i+e_j:1\le i\le j\le n\}$. Property $R(n)$ is the following statement.
+Let $G_1,\dots,G_m$ be finite sets, each contained in $S_n$ or in $C_n$; let $\mu_j$ be a
+probability weight on $G_j$ with $\mu_j(v)>0$ for every $v\in G_j$; fix $v_j^0\in G_j$ and
+suppose that the vectors $v-v_j^0$, $v\in G_j\setminus\{v_j^0\}$, $j=1,\dots,m$, are linearly
+independent (so there are at most $n$ of them); and suppose that
+$u=\sum_j\sum_{v\in G_j}\mu_j(v)\,v$ is an integer vector. Then there are $w_j\in G_j$ with
+$\bigl|\sum_j w_j-u\bigr|\le 1$ in every coordinate.
+If $R(n)$ holds, then signed unit adjustment suffices for every market with $n$ hospitals.
+\end{lemma}
+\begin{proof}
+A hospital with $q_h=0$ is kept at zero and its options are deleted: it admits nobody and
+takes part in no block, and $R(n)$ implies $R(n')$ for $n'<n$ by padding with unused
+coordinates. So let every quota be positive. Let $A$ have one row for each applicant
+(single doctor or couple) and each hospital and one column for each acceptable option; the
+entry is $1$ in the row of the option's applicant and, in the row of hospital $h$, the
+number of doctors the option sends to $h$. Let $b$ equal $1$ on applicant rows and $q_h$ on
+hospital rows. Applicant rows order their options by the applicant's preferences. A
+hospital row orders its options by the lowest-priority doctor they send to that hospital;
+ties, which occur only between two options of one couple, are broken by that couple's
+preference. By Scarf's lemma \cite{scarf} (see \cite[Section 3]{nv}) there is $x\ge 0$ with
+$Ax\le b$ that dominates every column: every option $j$ has a \emph{certificate}, a row $i$
+incident to $j$ with $(Ax)_i=b_i$ such that every column $k$ incident to $i$ with $x_k>0$ is
+ranked weakly above $j$ in the order of row $i$. Denote by $H_0$ the hospitals whose rows
+are slack at $x$; they are certificates of no option.
+
+Temporarily fill each row in $H_0$ to its original quota with private dummy singles, each restricted to that hospital. If a fractional gap is $k+\alpha$ with $k$ an integer and $0\leq\alpha<1$, use $k$ dummies with weight one and, if needed, one with weight $\alpha$. At any applicant row that was slack, add an unmatched option with zero hospital load to bring that row's weight to one. Keep only the resulting positive options. In the polytope on this support impose one unit per group and keep all $n$ hospital loads equal to the original quota vector. It is nonempty. At an extreme point, discard its deterministic groups and all zero options. In a remaining group with $k\ge 2$ positive options, subtract its first load vector from each of its other $k-1$ options. The union of difference columns is independent: a nonzero dependence would perturb the weights in both directions without changing either hospital loads or the group totals. The perturbation can be kept within the support because each surviving weight is positive. Hence there are at most $n$ difference columns. In particular, two options with identical load vectors cannot both survive in this system.
+
+If $R(n)$ holds, choose one supported option per group. Set the new quotas equal to the new integral loads including dummies, then delete all dummies without changing quotas. Applicant certificates survive because each initially tight real row still selects a supported real option. Hospital certificates survive because they were outside $H_0$, where there are no dummies and the final load equals the new quota. At such hospitals the selected options form a subset of the previous support, so witness rankings remain valid.
+
+To see why domination precludes blocks, let $j$ be an option that its applicant strictly
+prefers to the final assignment, and let $i$ be a certificate of $j$. It is not the
+applicant's row: that row would be tight, so the applicant's final option is a supported
+real option and is ranked weakly above $j$. Hence $i$ is the row of a hospital
+$h\notin H_0$ to which $j$ sends a doctor. There the final load equals the new quota, so $h$
+has no vacancy, and every final incumbent of $h$ arrives through a supported column that
+the row of $h$ ranks weakly above $j$.
+Suppose $j$ sends exactly one doctor $d$ to $h$. An incumbent $z$ of another applicant with
+lower priority than $d$ is impossible: the column of $z$ has a representative no higher
+than $z$ and would be ranked below $j$. Now let $k$ be the applicant's own current column,
+if it sends a doctor to $h$. If $k$ sends $d$ to $h$, its representative at $h$ is $d$ or a
+spouse of lower priority than $d$; in the first case the tie rule ranks the preferred
+option $j$ above $k$, in the second $k$ is ranked below $j$ outright. If $k$ sends only the
+partner of $d$ to $h$ and the partner has lower priority than $d$, then $k$ is again ranked
+below $j$. Each case contradicts the certificate. Thus $d$ is not at $h$ and outranks no
+incumbent of $h$, so $h$ does not accommodate $d$, and $j$ is neither an S1 nor an S2 block.
+Suppose $j$ sends both spouses to $h$. As $h$ has no vacancy, every clause of S3 requires
+an incumbent $z$ of lower priority than both spouses. Then $z$ is not a spouse and its
+column has a representative no higher than $z$, below the representative of $j$, again a
+contradiction. Hence the final assignment has no block.
+\end{proof}
+
+\begin{lemma}[Two-hospital rounding]\label{lem:two}
+Property $R(2)$ of Lemma~\ref{lem:support} holds.
+\end{lemma}
+\begin{proof}
+There are at most two independent differences. If only one group varies, any rounded option differs from the average by strictly less than two in each coordinate: the coordinate range is at most two, and positive weights prevent an opposite-endpoint difference from equaling the full range. The errors are integers, so they are at most one in absolute value.
+
+Otherwise two binary groups vary. Round each to a nearest endpoint in probability, so its coordinate error is at most half the magnitude of its difference vector in that coordinate. The combined error is strictly less than two unless both weights are one-half, both differences have magnitude two in a common coordinate, and the rounded errors there point in the same direction. If both coordinates had magnitude two in both vectors, each difference would be a signed copy of $(2,-2)$: neither option can use more than two seats in total. This contradicts independence. There is therefore at most one dangerous coordinate. At the half-half choice, choose the two endpoints so their errors cancel there. The other coordinate already has absolute error strictly below two. Integer errors again give the claimed bound.
+\end{proof}
+
+\begin{theorem}\label{thm:four}
+With at most four hospitals and arbitrary strict preferences, a BIS-stable matching exists after changing each quota by at most one. There is no constraint on the aggregate change.
+\end{theorem}
+\begin{proof}
+For one or two hospitals use Lemmas~\ref{lem:support}--\ref{lem:two}, padding by an unused coordinate if necessary. For $n=3$ or $4$, write each nondeterministic support as a list $v_{j0},\ldots,v_{jk_j}$, drawn from the two sets in Lemma~\ref{lem:support}, and let $d=\sum_j k_j$. Define the difference matrix $D$ using columns $v_{jr}-v_{j0}$ for $r\geq 1$. An integer target $u$ after discarding deterministic choices must satisfy
+\[
+ u-\sum_j v_{j0}=D\lambda,\qquad
+ \lambda_{jr}>0,\qquad \sum_{r=1}^{k_j}\lambda_{jr}<1.
+\]
+The full-rank systems with $d\leq n$ are finite. The program enumerates all unordered multisets of supported groups. For each full-rank matrix it picks $d$ independent rows. On those rows it enumerates every possible integer value strictly between the sum of the per-group minima and the sum of the per-group maxima; strictness follows because a chosen row varies and every support weight is positive. The unique prospective weights follow by Cramer's rule on those $d$ rows. The program discards candidates failing positivity, the group sums, or integrality on the other rows. For each surviving target it checks every sum of actual integral choices, one per group. There are no omitted targets because the independent rows determine the weights, which determine all other coordinates.
+
+The census in Table~\ref{tab:census} has zero uncovered targets; the same census for one and two hospitals (2 and 59 support charts) also has none. The determinant and numerator tests use exact integers; there are no tolerance decisions or solver timeouts. The support of any fractional assignment produced by Lemma~\ref{lem:support} is therefore roundable within one, and the lemma gives stability.
+\end{proof}
+
+\begin{table}[htb]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+Hospitals & Support charts & Full rank & Integer targets & Uncovered\\
+\midrule
+3 & 5,187 & 2,505 & 554 & 0\\
+4 & 1,289,398 & 455,565 & 99,933 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Exact support-rounding census. Counts are before identifying hospital relabelings.}
+\label{tab:census}
+\end{table}
+
+\begin{corollary}
+For markets with at most four hospitals, the sharp uniform expansion-only bound is two positions per hospital.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:four} to the baseline $q+\mathbf{1}$, so that adjusted quotas lie between $q$ and $q+2\mathbf{1}$. The two-hospital example rules out an improvement.
+\end{proof}
+
+\section{What the bound does and does not buy}\label{sec:bound}
+The expansion allowance in the corollary is a per-hospital permission. It need not be used at every site and it does not bound total cost. A capacity expansion that preserves the original jobs and a capacity reallocation that can remove jobs solve different policy problems. The same four-hospital example has a balanced signed unit repair but no expansion-only unit repair, even when the planner can add seats at every hospital.
+
+Without a hospital-count restriction, the existence of a signed unit adjustment is equivalent to the existence of a universal two-position expansion bound. The forward direction uses the shift $q+\mathbf{1}$. For the converse, hold every original zero-quota hospital at zero and delete its options. Such a hospital can neither admit an applicant nor participate in a block. For the remaining hospitals use baseline $q-\mathbf{1}$ and an expansion of at most two, which puts quotas in the original signed unit box. The two-sided theorem of Nguyen and Vohra \cite{nv}, which also yields BIS stability \cite[Section 4]{wxb}, gives a signed bound of two and hence an expansion bound of four. Our examples rule out one, and the rounding argument proves two through four hospitals. Whether two always suffice in larger markets remains open.
+
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Astra~6.2 (OpenAI) and Claude Fable~5.2 (Anthropic), inside his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the two counterexamples, the rounding argument and the proofs were obtained mainly with Astra~6.2, which also wrote the first programs and the first draft; Claude Fable~5.2 was used for the independent checks described below and for the corrections that came out of them. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} Theorems~1 and~2, Proposition~1, Lemmas~\ref{lem:support} and~\ref{lem:two}, the Corollary and the statements of Section~\ref{sec:bound} are proved in the text. Theorem~\ref{thm:four} is proved by a finite reduction that is completed by an exhaustive computation in exact integer arithmetic (Table~\ref{tab:census}). Scarf's lemma \cite{scarf} and the theorem of Nguyen and Vohra \cite{nv} are quoted and not proved here. Every proof was derived again by hand in a separate AI-assisted check. The two counterexamples were confirmed by independent exhaustive enumeration (58 and 392 feasible assignments, none of them BIS-stable); the disjoint example was confirmed to have no stable matching also under the MM, KPR and NV rules, and the statements on the first example under other blocking conventions in Section~\ref{sec:disjoint} were confirmed in the same way. Proposition~1 was also tested by an exhaustive program over its domain with up to three couples (4,872,651 markets up to renaming), with no failure. The census of Table~\ref{tab:census} was reproduced by the program of the paper and by two independently written programs in exact rational arithmetic, which choose other independent rows and also cover one and two hospitals. Theorem~\ref{thm:four} was tested directly on 192,000 random markets with two to four hospitals, 12,000 of them built around the two examples, and on 437,594 markets produced by searches aimed at defeating it, with no failure; these tests are searches, not proofs. The definition of stability was compared clause by clause with Definition~3.1 of Wu, Xu and Bir\'o \cite{wxb} (arXiv:2610.32793, version~1), and each reference was checked against its publisher's or registry's record. A search of arXiv, the web and public code repositories on 11 December 2026 found no earlier answer to the one-position question.
+
+\textbf{Limits:} The negative results are for the BIS notion of stability as defined in Section~3. Under the MM and KPR rules the market of Theorem~1 has a stable matching at its baseline $(2,2)$, as said in Section~\ref{sec:disjoint}; the market of Theorem~2 has none under all four rules. Theorem~\ref{thm:four} covers at most four hospitals and rests on an exhaustive computation. For five or more hospitals the question whether a change of at most one position per hospital in either direction suffices stays open, and the general bounds on the expansion-only allowance are two and four. Proposition~1 needs every option to use two different hospitals. The checks share the limits of AI-assisted checking. The results have not yet been peer reviewed.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs are at \url{https://github.com/tatashbar/one-extra-seat-matching-with-couples}, in the folder \texttt{code}, with the data file \texttt{instances.json}; the saved output of each program is in the folder \texttt{code/outputs}, and the file \texttt{code/README.md} gives the command of each program. All programs use exact integer or rational arithmetic, no network and no package outside the standard libraries of Node.js and Python~3. Run times are those of the saved runs.\par}
+\begin{itemize}
+\item \texttt{check\_examples\_bis.cjs} (JavaScript, 0.5\,s): every assignment at every capacity vector of both examples under the BIS rule of Section~3, and the four stable assignments named in the text.
+\item \texttt{check\_disjoint\_example.py} (Python, 0.6\,s): a separate program for the disjoint example of Theorem~2.
+\item \texttt{check\_examples\_exhaustive.py} (Python, 1\,s): a separately written exhaustive check of Theorems~1 and~2, the named stable assignments, the minimum expansion, the signed unit repairs of the disjoint example and the paragraph on other blocking conventions.
+\item \texttt{check\_disjoint\_baselines.py} (Python, 10\,s): the extension of Theorem~2 to positive baselines.
+\item \texttt{check\_disjoint\_three\_couples.py} (Python, 68\,s with 12 worker processes): Proposition~1 over all markets of its domain with up to three couples.
+\item \texttt{check\_support\_rounding.cjs} (JavaScript, about 2 minutes): the census of Table~\ref{tab:census}.
+\item \texttt{check\_support\_rounding\_exact.py} (Python, 3\,s for one to three hospitals, 9 minutes with 12 worker processes for four): the same census, written separately.
+\item \texttt{check\_signed\_unit\_random.py} (Python, 22 minutes): the random test of Theorem~\ref{thm:four}.
+\end{itemize}
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{gs} Gale, D., and L. S. Shapley (1962). College Admissions and the Stability of Marriage. \emph{American Mathematical Monthly} 69(1), 9--15. \href{https://doi.org/10.2307/2312726}{doi:10.2307/2312726}.
+\bibitem{roth} Roth, A. E. (1984). The Evolution of the Labor Market for Medical Interns and Residents: A Case Study in Game Theory. \emph{Journal of Political Economy} 92(6), 991--1016. \href{https://doi.org/10.1086/261272}{doi:10.1086/261272}.
+\bibitem{rp} Roth, A. E., and E. Peranson (1999). The Redesign of the Matching Market for American Physicians: Some Engineering Aspects of Economic Design. \emph{American Economic Review} 89(4), 748--780. \href{https://doi.org/10.1257/aer.89.4.748}{doi:10.1257/aer.89.4.748}.
+\bibitem{kk} Klaus, B., and F. Klijn (2005). Stable Matchings and Preferences of Couples. \emph{Journal of Economic Theory} 121(1), 75--106. \href{https://doi.org/10.1016/j.jet.2004.04.006}{doi:10.1016/j.jet.2004.04.006}.
+\bibitem{kpr} Kojima, F., P. A. Pathak, and A. E. Roth (2013). Matching with Couples: Stability and Incentives in Large Markets. \emph{Quarterly Journal of Economics} 128(4), 1585--1632. \href{https://doi.org/10.1093/qje/qjt019}{doi:10.1093/qje/qjt019}.
+\bibitem{abh} Ashlagi, I., M. Braverman, and A. Hassidim (2014). Stability in Large Matching Markets with Complementarities. \emph{Operations Research} 62(4), 713--732. \href{https://doi.org/10.1287/opre.2014.1276}{doi:10.1287/opre.2014.1276}.
+\bibitem{bis} Bir\'o, P., R. W. Irving, and I. Schlotter (2011). Stable Matching with Couples: An Empirical Study. \emph{ACM Journal of Experimental Algorithmics} 16, Article 1.2. \href{https://doi.org/10.1145/1963190.1970372}{doi:10.1145/1963190.1970372}.
+\bibitem{delorme} Delorme, M., S. Garc\'ia, J. Gondzio, J. Kalcsics, D. Manlove, and W. Pettersson (2021). Stability in the Hospitals/Residents Problem with Couples and Ties: Mathematical Models and Computational Studies. \emph{Omega} 103, 102386. \href{https://doi.org/10.1016/j.omega.2020.102386}{doi:10.1016/j.omega.2020.102386}.
+\bibitem{afacan} Afacan, M. O., U. Dur, and M. Van der Linden (2024). Capacity Design in School Choice. \emph{Games and Economic Behavior} 146, 277--291. \href{https://doi.org/10.1016/j.geb.2024.05.002}{doi:10.1016/j.geb.2024.05.002}.
+\bibitem{nv} Nguyen, T., and R. Vohra (2018). Near-Feasible Stable Matchings with Couples. \emph{American Economic Review} 108(11), 3154--3169. \href{https://doi.org/10.1257/aer.20141188}{doi:10.1257/aer.20141188}.
+\bibitem{scarf} Scarf, H. E. (1967). The Core of an $N$ Person Game. \emph{Econometrica} 35(1), 50--69. \href{https://doi.org/10.2307/1909383}{doi:10.2307/1909383}.
+\bibitem{wxb} Wu, Z., G. Xu, and P. Bir\'o (2026). Capacity Modification for Matching with Couples: An Integer Programming and Computational Study. \href{https://arxiv.org/abs/2610.32793}{arXiv:2610.32793} (version 1, 23 October 2026).
+\bibitem{cs} Cs\'aji, G., D. Manlove, I. McBride, and J. Trimble (2026). Couples Can Be Tractable: New Algorithms and Hardness Results for the Hospitals/Residents Problem with Couples. \emph{Algorithmica} 88(5), Article 63. \href{https://doi.org/10.1007/s00453-026-01405-4}{doi:10.1007/s00453-026-01405-4}.
+\bibitem{hard} Cs\'aji, G. (2026). Finding Integral Stable Matchings is PPAD-Complete: Unimodular Hypergraphs, Network $b$-Matchings, and Kernels in Perfect Graphs. Preprint, \href{https://arxiv.org/abs/2611.28976}{arXiv:2611.28976}.
+\end{thebibliography}
+\end{document}

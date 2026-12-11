@@ -1,0 +1,21 @@
+$ python3 check_disjoint_baselines.py
+baseline (1, 1, 1, 1) (literal): 392 feasible (capacity, assignment) pairs, 0 BIS-stable
+baseline (1, 1, 1, 2) (literal): 884 feasible (capacity, assignment) pairs, 0 BIS-stable
+baseline (1, 1, 2, 1) (literal): 884 feasible (capacity, assignment) pairs, 0 BIS-stable
+baseline (1, 1, 2, 2) (literal): 1992 feasible (capacity, assignment) pairs, 0 BIS-stable
+baseline (1, 2, 1, 1) (literal): 884 feasible (capacity, assignment) pairs, 0 BIS-stable
+baseline (1, 2, 1, 2) (literal): 2000 feasible (capacity, assignment) pairs, 0 BIS-stable
+baseline (1, 2, 2, 1) (literal): 1992 feasible (capacity, assignment) pairs, 0 BIS-stable
+baseline (1, 2, 2, 2) (literal): 4506 feasible (capacity, assignment) pairs, 0 BIS-stable
+baseline (2, 1, 1, 1) (literal): 884 feasible (capacity, assignment) pairs, 0 BIS-stable
+baseline (2, 1, 1, 2) (literal): 1992 feasible (capacity, assignment) pairs, 0 BIS-stable
+baseline (2, 1, 2, 1) (literal): 2000 feasible (capacity, assignment) pairs, 0 BIS-stable
+baseline (2, 1, 2, 2) (literal): 4506 feasible (capacity, assignment) pairs, 0 BIS-stable
+baseline (2, 2, 1, 1) (literal): 1992 feasible (capacity, assignment) pairs, 0 BIS-stable
+baseline (2, 2, 1, 2) (literal): 4506 feasible (capacity, assignment) pairs, 0 BIS-stable
+baseline (2, 2, 2, 1) (literal): 4506 feasible (capacity, assignment) pairs, 0 BIS-stable
+baseline (2, 2, 2, 2) (literal): 10192 feasible (capacity, assignment) pairs, 0 BIS-stable
+monotonicity failures in the literal group: 0
+baselines in {1,2,3}^4 checked: 81
+total BIS-stable found: 0
+time 9.8 s

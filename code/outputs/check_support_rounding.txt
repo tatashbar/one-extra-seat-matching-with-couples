@@ -1,0 +1,3 @@
+$ node check_support_rounding.cjs
+{"n":3,"trials":5187,"full":2505,"targets":554,"none":null}
+{"n":4,"trials":1289398,"full":455565,"targets":99933,"none":null}

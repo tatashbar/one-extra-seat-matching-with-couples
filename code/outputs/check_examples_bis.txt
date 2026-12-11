@@ -1,0 +1,4 @@
+$ node check_examples_bis.cjs
+small: 4 quotas; 58 feasible assignments and zero stable
+disjoint: 16 quotas; 392 feasible assignments and zero stable
+four positive controls passed

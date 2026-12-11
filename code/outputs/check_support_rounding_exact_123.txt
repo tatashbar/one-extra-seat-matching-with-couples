@@ -1,0 +1,4 @@
+$ python3 check_support_rounding_exact.py 1 2 3
+n=1 (closed box): support charts 2, full rank 2, integer targets 1, uncovered 0, targets on a box boundary 0, time 0.0 s
+n=2 (closed box): support charts 59, full rank 41, integer targets 11, uncovered 0, targets on a box boundary 0, time 0.0 s
+n=3 (closed box): support charts 5187, full rank 2505, integer targets 554, uncovered 0, targets on a box boundary 0, time 5.6 s

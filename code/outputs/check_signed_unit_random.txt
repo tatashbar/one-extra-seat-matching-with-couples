@@ -1,0 +1,17 @@
+$ python3 check_signed_unit_random.py 60000 1
+after 5000 random markets: {'instances': 5000, 'no_stable_at_q': 144, 'no_stable_expansion_only': 0, 'literal_checked': 827, 'literal_disagree': 0, 'monotonicity_fail': 0, 'failures': 0}, 50.0 s
+after 10000 random markets: {'instances': 10000, 'no_stable_at_q': 322, 'no_stable_expansion_only': 0, 'literal_checked': 1657, 'literal_disagree': 0, 'monotonicity_fail': 0, 'failures': 0}, 99.7 s
+after 15000 random markets: {'instances': 15000, 'no_stable_at_q': 498, 'no_stable_expansion_only': 0, 'literal_checked': 2503, 'literal_disagree': 0, 'monotonicity_fail': 0, 'failures': 0}, 158.8 s
+after 20000 random markets: {'instances': 20000, 'no_stable_at_q': 656, 'no_stable_expansion_only': 1, 'literal_checked': 3345, 'literal_disagree': 0, 'monotonicity_fail': 0, 'failures': 0}, 237.7 s
+after 25000 random markets: {'instances': 25000, 'no_stable_at_q': 812, 'no_stable_expansion_only': 1, 'literal_checked': 4180, 'literal_disagree': 0, 'monotonicity_fail': 0, 'failures': 0}, 333.6 s
+after 30000 random markets: {'instances': 30000, 'no_stable_at_q': 972, 'no_stable_expansion_only': 1, 'literal_checked': 5026, 'literal_disagree': 0, 'monotonicity_fail': 0, 'failures': 0}, 434.4 s
+after 35000 random markets: {'instances': 35000, 'no_stable_at_q': 1147, 'no_stable_expansion_only': 1, 'literal_checked': 5869, 'literal_disagree': 0, 'monotonicity_fail': 0, 'failures': 0}, 542.2 s
+after 40000 random markets: {'instances': 40000, 'no_stable_at_q': 1308, 'no_stable_expansion_only': 1, 'literal_checked': 6713, 'literal_disagree': 0, 'monotonicity_fail': 0, 'failures': 0}, 641.5 s
+after 45000 random markets: {'instances': 45000, 'no_stable_at_q': 1472, 'no_stable_expansion_only': 1, 'literal_checked': 7568, 'literal_disagree': 0, 'monotonicity_fail': 0, 'failures': 0}, 727.6 s
+after 50000 random markets: {'instances': 50000, 'no_stable_at_q': 1665, 'no_stable_expansion_only': 1, 'literal_checked': 8418, 'literal_disagree': 0, 'monotonicity_fail': 0, 'failures': 0}, 815.6 s
+after 55000 random markets: {'instances': 55000, 'no_stable_at_q': 1820, 'no_stable_expansion_only': 1, 'literal_checked': 9292, 'literal_disagree': 0, 'monotonicity_fail': 0, 'failures': 0}, 892.0 s
+after 60000 random markets: {'instances': 60000, 'no_stable_at_q': 2008, 'no_stable_expansion_only': 1, 'literal_checked': 10112, 'literal_disagree': 0, 'monotonicity_fail': 0, 'failures': 0}, 977.3 s
+random markets by number of hospitals: {2: 20037, 3: 20033, 4: 19930}
+final: {'instances': 72000, 'no_stable_at_q': 6430, 'no_stable_expansion_only': 252, 'literal_checked': 11462, 'literal_disagree': 0, 'monotonicity_fail': 0, 'failures': 0}
+time 1312.1 s
+no market without a BIS-stable assignment in the signed unit box
